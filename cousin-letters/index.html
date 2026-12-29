@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>A letter for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Noto+Serif+Tamil:wght@400;600&family=Special+Elite&family=Cinzel+Decorative&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100vh;height:100dvh;overflow:hidden;background:#24132b;font:500 19px/1.65 'Cormorant Garamond','Noto Serif Tamil',serif}
+section{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#fbeede}
+section.on{display:flex;animation:fade 1s}
+h1{font:400 46px/1.3 'Great Vibes',cursive;margin-bottom:24px}
+input{width:min(300px,100%);background:none;border:0;border-bottom:1px solid #e8c98a;color:inherit;font:26px 'Cormorant Garamond',serif;text-align:center;padding:8px;outline:0}
+button{font:inherit;cursor:pointer}
+.go{margin-top:28px;padding:10px 34px;border:1px solid #e8c98a;border-radius:40px;background:none;color:#fbeede}
+#msg{min-height:60px;margin-top:14px}
+#env{position:relative;width:min(320px,86vw);aspect-ratio:3/2;border:0;background:#c9a56f;perspective:900px;animation:drop 1.4s cubic-bezier(.2,1.3,.4,1);box-shadow:0 30px 50px #0008}
+#env i{position:absolute;inset:0;transition:transform .9s,opacity .5s}
+.front{z-index:3;background:linear-gradient(#dfc08c,#cfaa70);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.flap{z-index:4;background:#d6b47c;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;filter:brightness(.93)}
+.note{z-index:2;inset:8% 6%!important;background:#fff8e9}
+#env b{position:absolute;z-index:5;left:calc(50% - 32px);top:calc(60% - 36px);width:64px;height:64px;border-radius:47% 53% 50% 50%;background:radial-gradient(circle at 35% 30%,#c0394a,#6d0f1d);box-shadow:inset 0 0 0 6px #0002,0 3px 6px #0007;color:#f3c9a0;font:36px/64px 'Great Vibes';transition:.4s;animation:pulse 1.6s infinite}
+#env.open b{opacity:0;transform:scale(1.8)}
+#env.open .flap{transform:rotateX(180deg);z-index:1}
+#env.open .note{transform:translateY(-75%);transition-delay:.7s}
+#view{padding:0;justify-content:flex-start}
+#scene,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fx{z-index:3}
+#scroll{position:relative;z-index:2;width:100%;height:100%;overflow-y:auto;padding:100px 18px 42vh}
+#paper{max-width:460px;margin:auto;padding:28px 22px;background:var(--paper);color:var(--ink);border:var(--border);border-radius:var(--radius);box-shadow:0 18px 50px #0006;animation:rise 1.3s cubic-bezier(.2,.9,.3,1)}
+figure{width:78%;margin:0 auto 22px;background:#fff;padding:10px 10px 30px;transform:rotate(-3deg);box-shadow:0 6px 16px #0004;color:#555}
+figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+#paper h2{font:400 34px/1.3 var(--head);color:var(--accent);margin-bottom:12px}
+#text{white-space:pre-line;text-align:left;overflow-wrap:break-word}
+.bar{position:fixed;z-index:4;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between}
+.bar button{padding:4px 16px;border-radius:30px;border:0;background:#fffd;color:#321}
+.sway{animation:sway 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}
+.twinkle{animation:blink 2s infinite alternate}
+.drift{animation:drift 9s ease-in-out infinite alternate}
+.walk{animation:walk 12s linear infinite}
+.pop{position:absolute;animation:pop 2.4s ease-out forwards}
+.fall{position:absolute;top:-30px;animation:fall linear infinite}
+@keyframes fade{from{opacity:0}}
+@keyframes drop{from{transform:translateY(-90vh) rotate(-25deg)}}
+@keyframes pulse{50%{box-shadow:0 0 0 12px #c0394a33}}
+@keyframes rise{from{transform:translateY(100vh) scale(.4) rotate(6deg)}}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes blink{to{opacity:.2}}
+@keyframes drift{to{transform:translateX(50px)}}
+@keyframes walk{from{transform:translateX(-90px)}to{transform:translateX(470px)}}
+@keyframes pop{0%{transform:scale(0)}25%{transform:scale(1.2)}100%{transform:translateY(-110px);opacity:0}}
+@keyframes fall{to{transform:translate(40px,108vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<section id="ask" class="on">
+  <h1>What is your name?</h1>
+  <input id="name" autocomplete="off" aria-label="Your name" placeholder="type it here">
+  <button class="go" id="go">Find my letter</button>
+  <p id="msg" role="status"></p>
+</section>
+
+<section id="mail">
+  <h1 id="to"></h1>
+  <button id="env" aria-label="Open your letter"><i class="note"></i><i class="front"></i><i class="flap"></i><b>G</b></button>
+  <p style="margin-top:36px">Tap the seal to open</p>
+</section>
+
+<section id="view">
+  <svg id="scene" viewBox="0 0 400 700" preserveAspectRatio="xMidYMax slice"></svg>
+  <div id="scroll"><div id="paper">
+    <figure><img id="photo" alt="Us together"><figcaption id="cap"></figcaption></figure>
+    <h2 id="title"></h2><div id="text"></div>
+  </div></div>
+  <div id="fx"></div>
+  <div class="bar"><button id="back">Close letter</button><button id="mute">Pause song</button></div>
+</section>
+<audio id="song" loop preload="auto"></audio>
+
+<script>
+/* ---------- LETTERS (edit your words here) ---------- */
+const P = {
+caelyn:{names:['caelyn','caelynakka'],title:'To Caelyn Akka,',text:`I'm genuinely proud of you Lawyer Amma . You have grown up so much and seriously we are waiting to see you with the Lawyer getup. First of all , thanks for making my childhood life beautiful for every single memories you have been part of it I always thankful and grateful for that Kaaa. May your all silent battles, your depression rid of from youu kaaa . I do know life is not easy and yeahh ups and downs nambalukku puthusu illae and I believe in youu , you will succeed and you will sure make your parents proud . I do still remember in my sekolah rendah time I have bring newspaper which you have been to Hong Kong that time for Science project something that one all I have shown to my friends and told " Ithu engae Akka theriyumaaa , avungaee Hong Kong laee irukkangaee pathukoo" that time all our pure peak days kaa . Now also I genuinely take you as a inspiration trying for something like that in 2027 I hope it'll happen in God's Grace . Hopefully we make more memories and don't worry when life is hard thambi always heree cheriyaa don't suffer alone let's battle against it together.`},
+cynthia:{names:['cynthia','cynthiaakka'],title:'To Cynthia Akka,',text:`Akkaaa I'm genuinely proud of the person you are becoming and the person you are going to be . Lord has shaped you in many ways kaaa I'm also proud that my Akka have come through so far from many obstacles and still manages to bring smile in others face . I know munjae sirichaa maari vechikirathuu easy illae because I always been through that and youu are amazing kaaa. Don't be insecure kaa ooru ulagamm Enna sonnalumm you are beautiful in your own way which no one could be like youu because I know what you are capable off and what you are different others . You are special Gifted child of God kaaa . Don't fall easily down remember God always been side to lead and his arm always been there to lift and hug you up . And Akka I still do remember our conversation that we used to dream to do lots of ministries together hopefully it'll be happen when the time comes. Apart from that , chase your dream and you always making your parents proud kaa . I always see you as a great Godsister who always be there for me and I'm glad and blessed to have you in my life and I hope life won't make us to be far or apart . May all the things you love wish to come truee and may 2027 be nice to you .`},
+ezekiel:{names:['ezekiel','ezek','ezekk'],title:'To Ezekk,',text:`First of all , all the best for your next year journey which is SPM . I know it's not easy and you will experience the most pressure and stressful year in your life but remember God  always be as your shepherd to guide to win this battle . At the same time , enjoy your whole school time because you won't get it back and try to be close and enjoy your school life next year because I enjoyed my school days but once school finished the reality hits which is that lots of my friends eventhough we follow in IG and all we doesn't even contact each other because all have been off after school so try to be connect with them because most of the pure souls is from that one place. And as you told , yeahh daa naa nerayaa maaritaee and yeahh I have been busy there busy here but behind all those busy life I have one reason I'll tell when I meet you daa . I know I'm having a unhealthy life mentally and physically wise and Anna doing all these just to get experience and exposure more leadership but at the same time having fun and stress and learning to coping up to it . Your Anna always be there for you whatever your life hits hard don't ever think you are alone , you can tell and share your dumb stories alsoo because sometimes some dumb things is also our heart feel burden for it Soo don't be silent cheriyaa. I always love you from the bottom of my heart since you born until you grow and be a kelavann... If you still remember my mom always use to give my shirt and coats to you when we both were small and I always thinks my outfits suits better on you compare to me HAHHAHH... And don't worry Anna will become better again and be better version than the before one . I hope 2027 may be your best years in your life . Love youu always.`},
+premashamini:{names:['premashamini','prema','premaakka'],title:'To my second mother,',text:`"அக்கா" if anyone ask who come first when hear this words I would say you kaa . You were not just my sister , you were my first supporter , my strength provider , my guider , my teacher , my dance master , my life support crisis manager and what not . I know this year most of times I disappointed you in many ways I'm sorry from bottom of my heart . Life was not easy for both of us , you went through so much this year and past years too . If someone ask me who is the bravest and strongest person you have seen in your life , I would include you also in that list because I have inspired from you a lot . You have tought me lot of lessons without you knowing about it . I always look up to you when my life is down and you have helped me in my hard days thank you so much kaa. I hope 2027 is the year for both of us to shine and outstands more than before this . I hope you be rich more to belanjaa me PS5 Soo please be rich faster ahh then one day you bring PS5 and I have to be surprised HAHAHAHA. Besides all jokes , you have been there for me when no one is there kaaa since I was a little baby until now you have seen so many version of mine sooo grateful you have been there for me . Thank you Kaa .`,sign:'Giddy ( btw you the one gave me this nickname and I\'m using all over the place to introduce myself hehehe )'},
+abishek:{names:['abishek','abi','abhishek'],title:'To my broski,',text:`Yellaeee Parthaa epdi laeee irukkaee HAHAHAHHA. First of all , thanks for bear with my silly jokes and tortures throughout the year and don't be happy I'll do in future because it's don't have expiry at all MANICHUUU . I have learned how to be patience like youu sumpahhh when I apply it I learned a lot of things thanks for those lessons despite all of that better agree you are more cooler than me ahh Hahahahaha I'm not that cool at all plisss. Other than that , I'm happy you are being happy back and stay always happy and I know both of us have the silent battles but when I come back to you all of it fades away because we both know we are goated duo for sureee hehehe . Apart from all , thanks for being from day 1 of life until now and forever I guess asalkann I tk mati awal HAHAHAHHA . I have not thanked to lot of silent things yg you pernah buat untuk Soo thankk youu naeee . May 2027 will be our  comeback year for physically, mentally, emotionally and educationally.`},
+rayna:{names:['rayna','raynajoycelyn'],title:'To Rayna Joycelyn,',text:`Congratulations on  finishing your asasi . First of all , partner of crime I wish not the good but the best for you in life . May your big dreams come true. I know life is not easy for both of us eventhough our path is different but when we suffeywe share our pain and exchange our strength together to move forward in our life . I always wish you to reach the height of the mountains in front of the people who was not believing on you and I believe in you that you will do it daa pookieee . May life be gentle to youu and stay mysterious and gorgeous as always. May we share our beautiful memories together since day one until we die . Love youu always and see you soon in 2027 .`},
+noami:{names:['noami','noamicassandra','naomi','noamiakka'],title:'To Noami Akka,',text:`Dora Akka avargalukku , anbanna vannakangal . You stepped from a childish girl to responsibility girl nowadays and your transformation and your decision you took this year is not easy. I always proud you are working and serving your family financially . Hats off to you and may your dreams and your wishes come true next year . Stay happy and silly as always you are .`},
+evangeline:{names:['evangeline','angel'],title:'To Angel,',text:`Angel I know this year was a very challenging year for you because the resitting for an exam will be bring a mental stress to face the papers again because you have put your efforts and your time and who expects this happens but it happened. I can tell you one thing God always is by your side and in front of you to fight for you against all evil spirits which is coming against you to make you feel down. Don't worry ellam seriyaa aavumm and God will bring you amazing things in your life Angel because in your name also have the speciality which Angel which will sky beyond the sky Soo may your success will be higher beyond the sky Angel .`},
+previna:{names:['previna','previnaakka'],title:'To Previna Akka,',text:`Psychology Amma Vanakkamm HAHAHAHHA . This year is something different than before you I guess . We don't speak much together but our caring towards each other is endless. I always hope not the good but the best for you in 2027 . May Lord always bless you in all ways you wanted and stay happy and charming as always you are. May life gives you more surprises and make better jokes next year so me and Abi Anna can laugh more HAHAHAHAHHAA . All the best for Previna Akka 2027.`},
+cecelia:{names:['cecelia','ceceliaakka','cecilia'],title:'To Cecelia Akka,',text:`Akkaaa I hope you always be smiling and laughing always as you are. I actually love to see you laughing athuu vithiyasamaa irukkumm athuu oru Thani ragamm HAHAHAA . Jokes apart , I always wish the best for you 2027 . May your kindness always will be return back 2 times more to you back because I know eventhough life is hard to you but you won't be burden to others that's how I have seen you and you also have been through so much things in last years and I always wanted to tell as me and my whole family we have been so proud of you that you have come so far and I personally happy for all achievements you have getting and will be getting in future. Seekiramaa engalukku oru mama vae paarungae kaaa . May 2027 treats you better and makes you happy.`}
+};
+
+/* ---------- DRAWINGS ---------- */
+const R=(a,b)=>a+Math.random()*(b-a);
+const g=(x,y,s,body,c='')=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="${c}" style="animation-delay:-${R(0,4)}s">${body}</g></g>`;
+const stem='<path d="M0 0Q4-25 0-55M0-10Q-22-18-18-38Q-3-30 0-10" stroke="#3f7a45" stroke-width="4" fill="#4f9155"/>';
+const art={
+ tulip:c=>stem+`<path d="M-15-75L-6-66 0-80 6-66 15-75Q20-48 0-48T-15-75Z" fill="${c}"/>`,
+ rose:c=>stem+`<g transform="translate(0 -62)"><circle r="17" fill="${c}" stroke="#fff4" /><path d="M-12-4Q0-18 12-4Q14 12 0 12Q-10 10-8 0Q-2-8 6-2Q8 6 0 5" fill="none" stroke="#fff8" stroke-width="2"/></g>`,
+ flower:c=>stem+`<g transform="translate(0 -58)">${[0,72,144,216,288].map(a=>`<ellipse cy="-9" rx="6" ry="10" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="5" fill="#ffd34d"/></g>`,
+ star:c=>`<path d="M0-9L2-2 9 0 2 2 0 9-2 2-9 0-2-2Z" fill="${c}"/>`,
+ heart:c=>`<path d="M0 10C-24-8-8-24 0-10C8-24 24-8 0 10Z" fill="${c}"/>`,
+ cat:c=>`<path d="M22-6Q44-8 36-34" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cy="-14" rx="25" ry="18" fill="${c}"/><path d="M-30-30L-32-58-19-47Q-12-49-7-46L4-58 2-30Q-14-14-30-30" fill="${c}"/><circle cx="-21" cy="-37" r="3" fill="#cfee66"/><circle cx="-7" cy="-37" r="3" fill="#cfee66"/><path d="M-17-30l3 3 3-3M-22-29l-16-3M-6-29l16-3" stroke="#f8a8b8" fill="none"/>`,
+ balloon:c=>`<ellipse cy="-50" rx="20" ry="25" fill="${c}"/><path d="M0-25q10 15 0 30t0 30" stroke="#a4566f" fill="none"/>`,
+ bow:c=>`<path d="M0 0L-30-18V18ZM0 0L30-18V18ZM-3 3L-16 34M3 3L16 34" fill="${c}" stroke="${c}" stroke-width="5" stroke-linejoin="round"/><circle r="8" fill="#d94f86"/>`
+};
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const garden=(type,cols,n=34)=>'<path d="M0 610Q200 560 400 610V700H0Z" fill="#35683d"/>'+many(n,i=>g((i*73)%400+R(-8,8),610+i*90/n+R(0,15),.6+i/n*.6,art[type](cols[i%cols.length]),'sway'));
+const stars=n=>many(n,()=>g(R(0,400),R(0,420),R(.2,.7),art.star('#fff'),'twinkle'));
+const sky=(a,b)=>`<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="700" fill="url(#s)"/>`;
+
+/* ---------- THEMES: scene, paper, ink, accent, tap effect, falling petals ---------- */
+const T={
+caelyn:[()=>sky('#b9a3e3','#f3e8ff')+garden('tulip',['#8e5bd0','#c39bf0','#f08fc0'],46),'#fbf7ffee','#3b2456','#7b45bd','tulip','#c39bf0'],
+cynthia:[()=>sky('#0d2148','#8fb4e8')+garden('rose',['#1f4fd1','#3f7bea','#7aa8ff'],44),'#f1f6ffee','#13294f','#1f4fd1','rose','#6f9cf5'],
+ezekiel:[()=>sky('#2b2017','#8a6f4d')+g(80,640,1,'<circle r="70" fill="#111"/><circle r="50" fill="none" stroke="#444"/><circle r="22" fill="#a33b2b"/><circle r="4" fill="#ddd"/>')+g(290,650,1,'<rect x="-65" y="-55" width="130" height="90" rx="8" fill="#3b2a1d"/><rect x="-65" y="-35" width="130" height="30" fill="#c9b48a"/><circle cy="-10" r="30" fill="#181818" stroke="#bbb" stroke-width="6"/><circle cx="-8" cy="-18" r="7" fill="#fff5"/>')+many(12,i=>`<rect x="${i*36}" y="0" width="18" height="700" fill="#fff" opacity=".025"/>`),'#efe1bdf5','#35271a','#7a3b22','star','#d8c18f','Special Elite'],
+premashamini:[()=>sky('#030b24','#123a4a')+many(3,i=>`<path class="drift" style="animation-delay:-${i*3}s;filter:blur(18px)" d="M-60 ${180+i*50}C60 ${20+i*40} 180 ${300+i*20} 460 ${60+i*60}" stroke="${['#3dffa8','#46c8ff','#b56bff'][i]}" stroke-width="45" fill="none" opacity=".55"/>`)+stars(40)+garden('rose',['#c1122f','#8f0a22','#e02b45'],44),'#fff6f2ee','#4a0d18','#b0102c','rose','#d61f3c'],
+abishek:[()=>sky('#ffd7a0','#fff1d6')+'<path d="M0 620H400V700H0Z" fill="#b9784a"/>'+g(60,620,1.3,art.cat('#333'))+g(330,620,1.1,art.cat('#e88a3a'))+g(200,690,1.2,art.cat('#8c8c96'))+`<g class="walk">${g(0,570,.8,'<g transform="scale(-1 1)">'+art.cat('#fff')+'</g>')}</g>`+many(9,()=>g(R(20,380),R(60,450),R(.6,1),'<g fill="#c98b5b" opacity=".45"><ellipse rx="11" ry="9"/><circle cx="-12" cy="-12" r="5"/><circle cy="-17" r="5"/><circle cx="12" cy="-12" r="5"/></g>')),'#fffaf0f2','#43291a','#c65d17','cat','#e8a15f'],
+rayna:[()=>sky('#000','#3a0712')+'<rect x="10" y="10" width="380" height="680" fill="none" stroke="#d4af52" stroke-width="3"/><rect x="18" y="18" width="364" height="664" fill="none" stroke="#d4af52"/>'+stars(12)+garden('rose',['#0c0c0c','#a50f25'],42),'#120608f2','#f5e6c8','#e3bd62','rose','#a50f25','Cinzel Decorative','3px double #d4af52'],
+noami:[()=>sky('#ffa8c9','#ffe3ee')+many(8,i=>g(i*55+10,120+(i%3)*170,1,art.balloon(['#ff6fa5','#ff9ec4','#fff'][i%3]),'sway'))+many(6,i=>g(i*75+10,650-(i%2)*40,1,art.bow('#f0619a'),'sway'))+many(14,()=>g(R(0,400),R(0,600),R(.4,.9),art.heart('#fff9'),'twinkle')),'#fff5f9f2','#6b1f42','#e0457f','heart','#ff85b3'],
+evangeline:[()=>sky('#0b0d2e','#54498c')+stars(70)+'<circle cx="320" cy="100" r="30" fill="#fff3c4"/>'+garden('flower',['#ff8fb1','#ffd166','#c9a7ff','#fff','#ff7b54'],50),'#fffdf6ee','#2c2557','#7453b8','star','#ffe9a8'],
+previna:[()=>sky('#140c38','#6b4a94')+stars(60)+'<g fill="#b9aacd"><path d="M70 610V430H120V610M280 610V430H330V610M110 610V480H290V610"/><path d="M62 432L95 370 128 432M272 432L305 370 338 432" fill="#6d3f8f"/></g><path d="M180 610v-55q20-30 40 0v55M87 460h16v25H87zM297 460h16v25h-16z" fill="#ffd77a"/>'+g(200,480,1,'<path d="M0-48L-27 0H27Z" fill="#c2185b"/><circle cy="-57" r="11" fill="#c98e6a"/><path d="M-12-66l-2-15 8 7 6-11 6 11 8-7-2 15Z" fill="#ffd34d"/>')+garden('flower',['#ff8fb1','#fff','#ffd166'],36),'#fbf6ffee','#2f1b4e','#7a2f8f','star','#ffd34d','Cinzel Decorative'],
+cecelia:[()=>sky('#6ec6ff','#e9f9ff')+['#ff5e5e','#ffa23a','#ffe14d','#58cf6c','#4aa8ff','#8d6cf0'].map((c,i)=>`<path d="M${-20+i*13} 430A${220-i*13} ${220-i*13} 0 0 1 ${420-i*13} 430" fill="none" stroke="${c}" stroke-width="13"/>`).join('')+'<circle cx="340" cy="90" r="34" fill="#ffd93b"/>'+many(4,i=>g(i*110,150+(i%2)*120,1,'<path d="M0 20q0-22 24-20q14-24 38-4q26-2 24 24Z" fill="#fff"/>','drift'))+garden('flower',['#fff','#ff9ecb','#ffe14d','#b79cff'],75),'#fffffff0','#214a3a','#1c8a5a','flower','#ff9ecb']
+};
+
+/* ---------- FLOW ---------- */
+const $=id=>document.getElementById(id), song=$('song');
+let who;
+const show=id=>document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+function find(){
+  const v=$('name').value.toLowerCase().replace(/[^a-z]/g,'');
+  who=Object.keys(P).find(k=>P[k].names.includes(v));
+  if(!who){$('msg').textContent="I couldn't find that letter. Try your first name.";return}
+  $('name').blur(); $('msg').textContent='';
+  $('to').textContent='A letter for '+who[0].toUpperCase()+who.slice(1);
+  $('env').className=''; $('env').disabled=false;
+  song.src=`songs/${who}.mp3`;
+  show('mail');
+}
+$('go').onclick=find;
+$('name').onkeydown=e=>{if(e.key==='Enter')find()};
+$('env').onclick=()=>{
+  $('env').disabled=true; $('env').className='open';
+  song.play().catch(()=>{}); // must start inside the tap, or phones block it
+  $('mute').textContent='Pause song';
+  setTimeout(openLetter,1900);
+};
+function openLetter(){
+  const [scene,paper,ink,accent,,petal,head='Great Vibes',border='1px solid #0002']=T[who], p=P[who];
+  $('scene').innerHTML=scene();
+  const s=$('paper').style;
+  Object.entries({paper,ink,accent,head:`'${head}',serif`,border,radius:who==='ezekiel'?'2px':'22px'}).forEach(([k,v])=>s.setProperty('--'+k,v));
+  $('cap').textContent='Us';
+  $('photo').onerror=()=>$('cap').textContent=`Add photos/${who}.jpg`;
+  $('photo').src=`photos/${who}.jpg`;
+  $('title').textContent=p.title;
+  $('text').textContent=p.text+'\n\nஅன்புடன்,\n'+(p.sign||'Giddy');
+  $('text').style.fontFamily=who==='ezekiel'?"'Special Elite','Noto Serif Tamil',serif":'';
+  $('fx').innerHTML=Array.from({length:14},()=>`<span class="fall" style="left:${R(0,100)}%;width:9px;height:13px;border-radius:80% 0;background:${petal};animation-duration:${R(7,14)}s;animation-delay:-${R(0,12)}s"></span>`).join('');
+  show('view'); $('scroll').scrollTop=0;
+}
+// Tap anywhere on the letter screen for each cousin's own surprise
+$('scroll').onclick=e=>{
+  const type=T[who][4], col=T[who][5];
+  for(let i=0;i<5;i++){
+    const el=document.createElement('span');
+    el.className='pop';
+    el.style.cssText=`left:${e.clientX-40+R(-60,60)}px;top:${e.clientY-40+R(-50,50)}px`;
+    el.innerHTML=`<svg width="80" height="100" viewBox="-40 -85 80 100">${art[type](who==='abishek'?['#333','#e88a3a','#8c8c96'][i%3]:col)}</svg>`;
+    $('fx').append(el); setTimeout(()=>el.remove(),2400);
+  }
+};
+function leave(){song.pause();song.currentTime=0;$('name').value='';show('ask')}
+$('back').onclick=leave;
+$('mute').onclick=()=>{
+  if(song.paused){song.play();$('mute').textContent='Pause song'}
+  else{song.pause();$('mute').textContent='Play song'}
+};
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)song.pause();
+  else if($('view').classList.contains('on')&&$('mute').textContent==='Pause song')song.play().catch(()=>{});
+});
+</script>
+</body>
+</html>
