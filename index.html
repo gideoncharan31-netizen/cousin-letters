@@ -138,7 +138,7 @@ function find(){
   $('name').blur(); $('msg').textContent='';
   $('to').textContent='A letter for '+who[0].toUpperCase()+who.slice(1);
   $('env').className=''; $('env').disabled=false;
-  song.src=`songs/${who}.mp3`;
+  song.src=`cousin-letters/songs/${who}.mp3.mp3`;
   show('mail');
 }
 $('go').onclick=find;
@@ -156,7 +156,7 @@ function openLetter(){
   Object.entries({paper,ink,accent,head:`'${head}',serif`,border,radius:who==='ezekiel'?'2px':'22px'}).forEach(([k,v])=>s.setProperty('--'+k,v));
   $('cap').textContent='Us';
   $('photo').onerror=()=>$('cap').textContent=`Add photos/${who}.jpg`;
-  $('photo').src=`photos/${who}.jpg`;
+  $('photo').src=`cousin-letters/photos/${who}.jpg.jpeg`;
   $('title').textContent=p.title;
   $('text').textContent=p.text+'\n\nஅன்புடன்,\n'+(p.sign||'Giddy');
   $('text').style.fontFamily=who==='ezekiel'?"'Special Elite','Noto Serif Tamil',serif":'';
